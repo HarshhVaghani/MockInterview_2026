@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoices Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-white to-blue-100">
+
+  <div id="invoiceArea" class="max-w-4xl bg-white w-full p-8 rounded-xl shadow-2xl">
+    <h1 class="text-5xl font-extrabold text-center mb-10 text-blue-800">Invoice Generator</h1>
+    <!-- Form Start -->
+    <div class="mb-10 bg-blue-50 p-6 rounded-lg shadow-inner">
+      <h2 class="text-2xl font-semibold mb-6 text-blue-600">Add Item</h2>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <input type="text" id="itemName" placeholder="Item Name" class="bg-white border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-300" />
+        <input type="number" id="itemQty" placeholder="Quantity" min="1"
+          class="bg-white border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-300" />
+        <input type="number" id="itemPrice" placeholder="Unit Price (₹)" min="0"
+          class="bg-white border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-300" />
+        <input type="number" id="itemDiscount" placeholder="Discount (%)" min="0" max="100"
+          class="bg-white border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-300" />
+        <button id="addBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 ring-1 ring-green-400">Add Item</button>
+        <button id="cancelBtn" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 hidden">Cancel</button> 
+      </div>
+    </div>
+    <!-- Form End -->
+
+    <!-- Table Heading Start-->
+    <div>
+      <h2 class="text-xl font-semibold mb-4">Invoice</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full table-auto border border-gray-300 text-center shadow-sm">
+          <thead class="bg-blue-100">
+            <tr class="text-sm font-medium text-blue-800">
+              <th class="border py-2">#</th>
+              <th class="border py-2">Item</th>
+              <th class="border py-2">Qty</th>
+              <th class="border py-2">Unit Price (₹)</th>
+              <th class="border py-2">Discount (%)</th>
+              <th class="border py-2">Total (₹)</th>
+              <th class="border py-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="invoicebody" class="bg-white divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Table Heading Closes -->
+
+      <!-- Billing Fields Starts -->
+      <div class="mt-6 text-right space-y-2">
+        <div class="mt-6 text-right space-y-2">
+          <p class="text-gray-700">Subtotal: ₹<span id="subtotal">0</span></p>
+          <p class="text-gray-700">Total Discount: ₹<span id="totalDiscount">0</span></p>
+          <p class="text-gray-700">Tax (10%): ₹<span id="tax">0</span></p>
+          <p class="text-xl font-bold">Grand Total: ₹<span id="grandTotal">0</span></p>
+
+          <div class="mt-4 space-x-2">
+            <button id="resetBtn" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors duration-150">
+              Reset
+            </button>
+            <button id="downloadBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors duration-150">
+              Download Invoice
+            </button>
+            <!-- Billing Fields Ends -->
+          </div>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+      </div>
+    </div>
+  </div>
+  <!-- Javascript Page -->
+  <script src="./script.js"></script>
+</body>
+</html>
