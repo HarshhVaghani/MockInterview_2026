@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.screen {
+    animation: fade-up 240ms ease;
+}
+
+.input--invalid {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.28) !important;
+    animation: shake 220ms ease;
+}
+
+.message {
+    min-height: 1.35rem;
+}
+
+.message--error {
+    color: #b42318;
+}
+
+.message--info {
+    color: #2a405f;
+}
+
+.message--success {
+    color: #17385f;
+}
+
+.feedback-pop {
+    animation: feedback-pop 220ms ease;
+}
+
+.feedback-box {
+    border: 1px solid #d6c7b3;
+}
+
+.feedback--info {
+    background: #f6eddd;
+    color: #2a405f;
+}
+
+.feedback--success {
+    background: #eaf0f8;
+    border-color: #95acc8;
+    color: #17385f;
+}
+
+.guess-chip {
+    border: 1px solid #9fb0c7;
+    border-radius: 9999px;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #16375f;
+    background: #f3ebdc;
+}
+
+.guess-chip--empty {
+    border-style: dashed;
+    font-weight: 600;
+    color: #5f6d80;
+    background: #faf5ea;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes feedback-pop {
+    0% {
+        transform: scale(0.985);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-4px);
+    }
+    50% {
+        transform: translateX(4px);
+    }
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+
+.animated-bg {
+    background: linear-gradient(145deg, #0d1e35, #133053, #22456e, #f4ecde);
+    background-size: 220% 220%;
+    animation: gradient-shift 16s ease infinite;
+}
+
+.animate-float {
+    animation: float-card 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes float-card {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-bg,
+    .animate-float,
+    .screen,
+    .feedback-pop,
+    .input--invalid {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}
